@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Assinatura confirmada · Breeze Studio</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Assinatura da Breeze Studio confirmada. A Maya vai chamar você no WhatsApp para configurar o estúdio.">
+<meta name="theme-color" content="#0D0818">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Caveat+Brush&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0D0818;--ink-3:#1C1030;--cream:#FDF6EC;--pink:#E8468C;--gold:#F5C842;
+  --text:#FDF4FF;--muted:#B9A6CC;--line:rgba(253,244,255,.14);
+  --display:'Archivo','Arial Black',sans-serif;--script:'Caveat Brush','Segoe Print',cursive;
+  --gutter:clamp(16px,4vw,56px);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--text);font:400 17px/1.65 var(--display)}
+a{color:var(--pink)}
+header{padding:28px var(--gutter);display:flex;justify-content:space-between;align-items:center;gap:16px}
+header a.logo{color:var(--text);text-decoration:none;font-weight:900;font-variation-settings:"wdth" 80;letter-spacing:.04em;font-size:20px}
+main{max-width:760px;margin:0 auto;padding:24px var(--gutter) 80px}
+h1{font-weight:900;font-variation-settings:"wdth" 75;font-size:clamp(44px,8vw,80px);line-height:.95;text-transform:uppercase;margin:24px 0 8px}
+.sub{font-family:var(--script);color:var(--gold);font-size:26px;margin:0 0 40px}
+h2{font-weight:800;font-size:22px;margin:44px 0 10px}
+p,li{color:var(--text)}
+ul{padding-left:22px}
+li{margin:6px 0}
+.nota{background:var(--ink-3);border-left:4px solid var(--pink);padding:16px 20px;margin:28px 0}
+.falta{background:var(--gold);color:var(--ink);padding:0 6px}
+.atualizado{color:var(--muted);font-size:15px}
+footer{border-top:1px solid var(--line);padding:28px var(--gutter);color:var(--muted);font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.passos{counter-reset:p;list-style:none;padding:0}
+.passos li{counter-increment:p;position:relative;padding-left:44px;margin:18px 0}
+.passos li::before{content:counter(p);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--pink);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:15px}
+.btn{display:inline-block;margin-top:28px;background:var(--pink);color:#fff;text-decoration:none;font-weight:800;padding:16px 24px;border-radius:10px}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html">BREEZE</a>
+  <a href="index.html">voltar ao site</a>
+</header>
+
+<main>
+  <h1>Fechado!</h1>
+  <p class="sub">sua assinatura da Breeze Studio está confirmada.</p>
+
+  <p>O recibo e o link pra gerenciar a assinatura chegam no e-mail que você usou no pagamento.</p>
+
+  <h2>O que acontece agora</h2>
+  <ol class="passos">
+    <li>A Maya te chama no WhatsApp pra pegar sua tabela de preços, horários, endereço e regra de sinal.</li>
+    <li>A gente conecta a Maya no WhatsApp e no Instagram do seu estúdio.</li>
+    <li>Em até 24h ela começa a atender. Você acompanha tudo pelo seu WhatsApp.</li>
+  </ol>
+
+  <p>Não quer esperar? Chama a Maya agora:</p>
+  <a class="btn" id="wa" href="index.html">Falar com a Maya no WhatsApp</a>
+</main>
+
+<footer>
+  <span>© Breeze Studio · 61.908.986 ENZO CHIARAMONTE OSORIO · CNPJ 61.908.986/0001-97 · Cotia/SP</span>
+  <a href="privacidade.html" style="color:inherit">Privacidade</a>
+</footer>
+<script>
+// Mesmo número de vendas do index.html (WHATSAPP_VENDAS)
+const WHATSAPP_VENDAS = "5511941834200";
+const msg = "Oi Maya! Acabei de assinar a Breeze Studio e quero configurar meu estúdio.";
+const a = document.getElementById("wa");
+a.href = `https://wa.me/${WHATSAPP_VENDAS}?text=${encodeURIComponent(msg)}`;
+a.target = "_blank"; a.rel = "noopener";
+</script>
+</body>
+</html>
