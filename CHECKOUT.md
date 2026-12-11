@@ -1,37 +1,43 @@
-# Checkout da Breeze Studio (Kiwify)
+# Checkout da Breeze Studio (Stripe)
 
-Os botões "Assinar" de cada plano leem o objeto `CHECKOUT` no `index.html`.
-Enquanto um link estiver vazio, o botão abre o WhatsApp de vendas como antes,
-então dá pra publicar o site antes de ter os três links.
+Cada botão "Assinar" do site abre o bot, que cria a página de pagamento da
+Stripe (cartão ou Pix Automático, cobrança mensal no preço de fundador):
 
-## 1. Na Kiwify (você faz, na sua conta)
+    https://breeze-bot-production.up.railway.app/assinar?plano=solo
+    https://breeze-bot-production.up.railway.app/assinar?plano=pro
+    https://breeze-bot-production.up.railway.app/assinar?plano=estudio
 
-1. Crie a conta na Kiwify com o CNPJ e complete a verificação.
-2. Crie três produtos, um por plano: **Produtos > Criar Produto**, tipo de pagamento **Assinatura recorrente**.
-   - Breeze Studio · Solo
-   - Breeze Studio · Pro
-   - Breeze Studio · Estúdio
-3. Em cada produto, clique em **Adicionar Plano**:
-   - Frequência: **Mensal**
-   - Número de cobranças: deixe em branco (sem fim)
-   - Preço de fundador: **R$ 67** (Solo), **R$ 137** (Pro), **R$ 247** (Estúdio)
-   - Plano não pode ser editado depois de criado. Confira o preço antes de salvar.
-4. Em **Configurações > Pagamento**, confira que **Habilitar Pix Automático** está ligado (já vem ligado).
-5. Em **Configurações > Páginas de Obrigado**, coloque a página de obrigado do site
-   (no endereço padrão do GitHub Pages: `https://enzochiara.github.io/breeze-site/obrigado.html`).
-6. Copie o link de checkout de cada produto (**Produtos > [...] > Ver links**).
+Os links ficam no objeto `CHECKOUT` do `index.html`. Enquanto a Stripe não
+estiver configurada no bot, esses mesmos links levam pro WhatsApp de vendas,
+então o site não quebra antes da conta existir. Um link vazio faz o botão abrir
+o WhatsApp direto.
 
-## 2. No site
+Depois do pagamento a Stripe manda a pessoa pra `obrigado.html`, e o bot te
+avisa no WhatsApp com nome, e-mail e telefone de quem assinou.
 
-Cole os três links no `index.html`:
+## 1. Na Stripe (você faz, na sua conta)
 
-```js
-const CHECKOUT = {
-  "Solo": "COLE_O_LINK_DO_SOLO",
-  "Pro": "COLE_O_LINK_DO_PRO",
-  "Estúdio": "COLE_O_LINK_DO_ESTUDIO"
-};
-```
+O passo a passo completo, com as variáveis do Railway e o teste, está no
+repositório do bot em `docs/STRIPE.md`. Em resumo:
+
+1. Crie e ative a conta da Stripe com o CNPJ (país Brasil).
+2. Deixe **Cartões** e **Pix** ligados nas formas de pagamento.
+3. Crie três produtos com preço **Recorrente, BRL, Mensal**:
+   Solo **R$ 67**, Pro **R$ 137**, Estúdio **R$ 247**. Copie os IDs `price_...`.
+4. Copie a chave secreta e crie o webhook apontando pra
+   `https://breeze-bot-production.up.railway.app/stripe/webhook`.
+5. Coloque as chaves e os IDs nas variáveis do bot no Railway.
+6. Ligue o portal do cliente e os recibos por e-mail.
+7. Teste no modo de teste antes de trocar pras chaves reais.
+
+## 2. Ordem pra publicar
+
+1. Publicar o bot com a rota `/assinar` (branch `checkout-stripe` do breeze-studio).
+2. Conferir que `/assinar?plano=pro` abre a Stripe (ou o WhatsApp, se a Stripe
+   ainda não estiver pronta).
+3. Publicar o site (branch `checkout-stripe` deste repositório).
+
+Se o site for publicado antes do bot, os botões de assinar dão erro.
 
 ## 3. Mensagens da Maya
 
@@ -51,10 +57,11 @@ Depois do sim:
 
 ## 4. Depois
 
-- **Preço cheio** (R$ 97 / 197 / 347): crie um plano novo em cada produto e troque o link no site.
-  Quem já assinou continua pagando o preço antigo.
-- **Teste grátis**: a Kiwify ainda não tem período de teste em assinatura,
-  então o teste de 14 dias continua pelo WhatsApp e a Maya manda o link no fim.
-- **Liberar a conta sozinho**: o próximo passo é o webhook da Kiwify avisar o bot quando a
-  assinatura for paga, renovada ou cancelada.
-- **Asaas**: quando passar de umas dezenas de clientes, a taxa mais baixa compensa o trabalho de integrar.
+- **Preço cheio** (R$ 97 / 197 / 347): crie um preço novo em cada produto e
+  troque o ID na variável do Railway. Quem já assinou continua no preço antigo.
+- **Teste grátis**: o site promete 14 dias sem cartão, então o teste continua
+  pelo WhatsApp e a Maya manda o link no fim. A Stripe também aceita teste
+  dentro da assinatura, se um dia você quiser pedir o cartão já no começo.
+- **Liberar a conta sozinho**: o webhook já avisa quando a assinatura entra,
+  falha ou é cancelada. O próximo passo é o bot ligar e desligar o estúdio
+  a partir desses avisos.
